@@ -37,13 +37,13 @@ Starting to contribute is hard: you pick a repository, then face hundreds of iss
 
 ## 🔧 How it works
 
-
+```
 GitHub URL  ->  GitHub API  ->  JSON  ->  issue list  ->  filter by goal
                                                               |
                                           priority + difficulty + time
                                                               |
                                                   score  ->  sort  ->  top 5
-
+```
 
 1. You enter a repository name and URL. The URL is validated (HTTPS, `github.com`, `owner/repo`).
 2. The tool calls the GitHub REST API for the repository and for its open issues. Pull requests are filtered out.
@@ -57,20 +57,20 @@ GitHub URL  ->  GitHub API  ->  JSON  ->  issue list  ->  filter by goal
 
 - Java 17 or newer
 - Maven 3.6 or newer
-- (Optional) a GitHub personal access token, to avoid API rate limits
+- A GitHub personal access token (strongly recommended, see [GitHub token](#-github-token-recommended))
 
 ### ▶ Build and run
 
-
+```bash
 git clone https://github.com/Senjuti789/Open_Source_Navigator.git
 cd Open_Source_Navigator
 mvn compile
 java -cp target/classes com.navigator.main
-
+```
 
 Enter a repository name and a GitHub URL such as `https://github.com/google/gson`. The main menu then appears:
 
-
+```
 1. Fix a Bug
 2. Add a New Feature
 3. Work on Documentation
@@ -80,25 +80,40 @@ Enter a repository name and a GitHub URL such as `https://github.com/google/gson
 7. Analyze a Specific File
 8. Analyze Entire Repository
 9. Exit
-
+```
 
 Options 7 and 8 work on files on your own computer, so clone the repository first and give the tool the local path.
 
-### 🔑 GitHub token (optional)
+### 🔑 GitHub token (recommended)
 
-Unauthenticated GitHub API requests are limited to 60 per hour. To raise the limit, set the `GITHUB_TOKEN` environment variable before running.
+Without a token, the GitHub API allows only **60 requests per hour per IP address**. That limit is shared by everyone on the same network (home broadband, campus, mobile data), so the tool can fail straight away with an error like this:
+
+```
+Repository API Error: 403
+API rate limit exceeded for ...
+```
+
+With a token the limit is **5,000 requests per hour**, tied to your own account. To get one:
+
+1. On GitHub open **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**.
+2. Give it a name and an expiry, leave every permission box **unticked** (reading public repositories needs none), and click **Generate token**.
+3. Copy the token. GitHub shows it only once.
+
+Then set it as the `GITHUB_TOKEN` environment variable before running.
 
 Windows (cmd):
-
+```
 set GITHUB_TOKEN=your_token_here
-
+```
 
 macOS / Linux:
-bash
+```bash
 export GITHUB_TOKEN=your_token_here
+```
 
+In IntelliJ IDEA: **Run → Edit Configurations → Environment variables**, then add `GITHUB_TOKEN=your_token_here`.
 
-The token is read from the environment only and is never stored in the code.
+The token is read from the environment only and is never stored in the code. Never share it or commit it to GitHub.
 
 ## 💪 Strengths
 
@@ -141,7 +156,7 @@ This is an honest list of what the tool does not do yet.
 - **Difficulty and time are guesses.** They come from a few fixed words, not from the size or complexity of the real change.
 - **Dependency analysis is Java only.** It reads source text line by line for `import`, `extends` and `implements`. It is not a full parser, so wildcard imports or unusual formatting can be missed. Other languages are not analyzed.
 - **Local analysis needs a local clone.** The GitHub part and the local-folder part are separate; the tool does not clone the repository for you.
-- **Rate limits.** Without a token, GitHub allows about 60 requests per hour.
+- **Rate limits.** Without a token, GitHub allows only 60 requests per hour per IP address, shared with everyone on the same network, so the tool may stop with a 403 error. Set `GITHUB_TOKEN` to avoid this.
 - **Console only.** There is no graphical or web interface.
 - **No saved history or user profile.** It does not remember who you are or what you already tried.
 - **Test coverage is small.** The planner logic is tested, but the GitHub, scanner and dependency code are not yet.
@@ -170,7 +185,7 @@ The current scoring is rule based. The plan is to add AI on top of it, keeping t
 
 ## 📁 Project structure
 
-
+```
 src/main/java/com/navigator/
   app/         repository information (abstract class, interface, implementation)
   dependency/  import, class, file and folder dependency analyzers
@@ -180,13 +195,13 @@ src/main/java/com/navigator/
   main.java    command-line entry point and menu
 src/test/java/com/navigator/
   AppTest.java unit tests for task analysis and scoring
-
+```
 
 ## 🧪 Tests
 
-bash
+```bash
 mvn test
-
+```
 
 ## 📄 License
 
