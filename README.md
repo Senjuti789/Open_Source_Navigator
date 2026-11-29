@@ -211,5 +211,4 @@ Contributions, issues, and feature requests are welcome! Feel free to check the 
 
 Senjuti Roy ([@Senjuti789](https://github.com/Senjuti789))
 
-Thanks for visiting!
-
+Thanks for visiting! 🚀✨
