@@ -136,7 +136,7 @@ The token is read from the environment only and is never stored in the code. Nev
 | Collections (`ArrayList`, `HashMap`) | `dependency/dep_graph.java`, `dependency/direct_indirect_dep.java`, `scanner/filescanner.java`, `github/issue_parser.java` |
 | Sorting (`Comparator`, `Collections.sort`) | `planner/testsco.java`, `scanner/filescanner.java` |
 | Recursion (folder walking) | `scanner/filescanner.java`, `dependency/importanalyzer.java` |
-| Graph (adjacency list) and traversal with a visited list | `dependency/dep_graph.java`, `dependency/direct_indirect_dep.java` |
+| Graph (adjacency list) and DFS traversal with a visited list| `dependency/dep_graph.java`, `dependency/direct_indirect_dep.java` |
 | File I/O (`BufferedReader`, try-with-resources) | `scanner/filescanner.java`, `dependency/importanalyzer.java`, `dependency/direct_indirect_dep.java` |
 | HTTP client (`java.net.http.HttpClient`) | `github/github_api.java` |
 | JSON parsing (Gson) | `main.java`, `github/issue_parser.java` |
