@@ -210,3 +210,6 @@ Contributions, issues, and feature requests are welcome! Feel free to check the 
 ## 👩‍💻 Author
 
 Senjuti Roy ([@Senjuti789](https://github.com/Senjuti789))
+
+Thanks for visiting!
+
