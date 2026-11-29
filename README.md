@@ -37,13 +37,12 @@ Starting to contribute is hard: you pick a repository, then face hundreds of iss
 
 ## 🔧 How it works
 
-```
-GitHub URL  ->  GitHub API  ->  JSON  ->  issue list  ->  filter by goal
-                                                              |
-                                          priority + difficulty + time
-                                                              |
-                                                  score  ->  sort  ->  top 5
-```
+    GitHub URL  ->  GitHub API  ->  JSON  ->  issue list  ->  filter by goal
+                                                                  |
+                                              priority + difficulty + time
+                                                                  |
+                                                      score  ->  sort  ->  top 5
+
 
 1. You enter a repository name and URL. The URL is validated (HTTPS, `github.com`, `owner/repo`).
 2. The tool calls the GitHub REST API for the repository and for its open issues. Pull requests are filtered out.
@@ -61,26 +60,24 @@ GitHub URL  ->  GitHub API  ->  JSON  ->  issue list  ->  filter by goal
 
 ### ▶ Build and run
 
-```bash
-git clone https://github.com/Senjuti789/Open_Source_Navigator.git
-cd Open_Source_Navigator
-mvn compile
-java -cp target/classes com.navigator.main
-```
+    git clone https://github.com/Senjuti789/Open_Source_Navigator.git
+    cd Open_Source_Navigator
+    mvn compile
+    java -cp target/classes com.navigator.main
+
 
 Enter a repository name and a GitHub URL such as `https://github.com/google/gson`. The main menu then appears:
 
-```
-1. Fix a Bug
-2. Add a New Feature
-3. Work on Documentation
-4. Write or Improve Tests
-5. Find My First Contribution
-6. Analyze a Specific Issue
-7. Analyze a Specific File
-8. Analyze Entire Repository
-9. Exit
-```
+    1. Fix a Bug
+    2. Add a New Feature
+    3. Work on Documentation
+    4. Write or Improve Tests
+    5. Find My First Contribution
+    6. Analyze a Specific Issue
+    7. Analyze a Specific File
+    8. Analyze Entire Repository
+    9. Exit
+
 
 Options 7 and 8 work on files on your own computer, so clone the repository first and give the tool the local path.
 
@@ -88,10 +85,9 @@ Options 7 and 8 work on files on your own computer, so clone the repository firs
 
 Without a token, the GitHub API allows only **60 requests per hour per IP address**. That limit is shared by everyone on the same network (home broadband, campus, mobile data), so the tool can fail straight away with an error like this:
 
-```
-Repository API Error: 403
-API rate limit exceeded for ...
-```
+    Repository API Error: 403
+    API rate limit exceeded for ...
+
 
 With a token the limit is **5,000 requests per hour**, tied to your own account. To get one:
 
@@ -102,14 +98,14 @@ With a token the limit is **5,000 requests per hour**, tied to your own account.
 Then set it as the `GITHUB_TOKEN` environment variable before running.
 
 Windows (cmd):
-```
-set GITHUB_TOKEN=your_token_here
-```
+
+    set GITHUB_TOKEN=your_token_here
+
 
 macOS / Linux:
-```bash
-export GITHUB_TOKEN=your_token_here
-```
+
+    export GITHUB_TOKEN=your_token_here
+
 
 In IntelliJ IDEA: **Run → Edit Configurations → Environment variables**, then add `GITHUB_TOKEN=your_token_here`.
 
@@ -185,23 +181,21 @@ The current scoring is rule based. The plan is to add AI on top of it, keeping t
 
 ## 📁 Project structure
 
-```
-src/main/java/com/navigator/
-  app/         repository information (abstract class, interface, implementation)
-  dependency/  import, class, file and folder dependency analyzers
-  github/      GitHub API client, issue parsing and recommendation
-  planner/     task analysis, scoring and reports
-  scanner/     local file and folder scanning
-  main.java    command-line entry point and menu
-src/test/java/com/navigator/
-  AppTest.java unit tests for task analysis and scoring
-```
+    src/main/java/com/navigator/
+      app/         repository information (abstract class, interface, implementation)
+      dependency/  import, class, file and folder dependency analyzers
+      github/      GitHub API client, issue parsing and recommendation
+      planner/     task analysis, scoring and reports
+      scanner/     local file and folder scanning
+      main.java    command-line entry point and menu
+    src/test/java/com/navigator/
+      AppTest.java unit tests for task analysis and scoring
+
 
 ## 🧪 Tests
 
-```bash
-mvn test
-```
+    mvn test
+
 
 ## 📄 License
 
