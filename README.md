@@ -203,6 +203,10 @@ The current scoring is rule based. The plan is to add AI on top of it, keeping t
 
 MIT. See [LICENSE](LICENSE).
 
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com).
+
 ## 👩‍💻 Author
 
 Senjuti Roy ([@Senjuti789](https://github.com/Senjuti789))
