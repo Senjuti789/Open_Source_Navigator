@@ -9,7 +9,7 @@
 
   <name>open-source-navigator</name>
   <description>CLI tool that helps newcomers find their first open-source contribution</description>
-  <url>https://github.com/Senjuti789/open-source-navigator</url>
+  <url>https://github.com/Senjuti789/Open_Source_Navigator</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
