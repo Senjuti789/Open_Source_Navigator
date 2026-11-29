@@ -16,6 +16,8 @@ Starting to contribute is hard: you pick a repository, then face hundreds of iss
 - [Project structure](#-project-structure)
 - [Tests](#-tests)
 - [License](#-license)
+- [Contributing](#-contributing)
+
 
 ## ✨ Features
 
