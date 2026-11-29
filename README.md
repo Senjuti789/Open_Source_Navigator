@@ -16,6 +16,8 @@ Starting to contribute is hard: you pick a repository, then face hundreds of iss
 - [Project structure](#-project-structure)
 - [Tests](#-tests)
 - [License](#-license)
+- [Contributing](#-contributing)
+
 
 ## ✨ Features
 
@@ -200,6 +202,10 @@ The current scoring is rule based. The plan is to add AI on top of it, keeping t
 ## 📄 License
 
 MIT. See [LICENSE](LICENSE).
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com).
 
 ## 👩‍💻 Author
 
